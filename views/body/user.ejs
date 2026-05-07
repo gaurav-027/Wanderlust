@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust</title>
+    <link rel="stylesheet" href="/css/user.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <div class="logoimg">
+                <img src="./logo_black.png" alt="">
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">About</a>
+            <a href="#">Destinations</a>
+        </div> 
+        <div class="nav-icons">
+           <a href="/logout" style="text-decoration: none; color: black;"> <p>LogOut</p></a>
+        </div>
+    </div>
+    <%- include("flash.ejs") %>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>My Profile</h1>
+            <p>Manage your account and view your travel history</p>
+        </div>
+
+        <div class="profile-layout">
+            <div class="profile-card">
+                <div class="avatar">
+                    <img src="" alt="">
+                </div>
+                <h2><%= userDetails.username %></h2>
+                <p class="email"><%= userDetails.email %></p>
+                <p class="type">Solo Traveler</p>
+                <div class="join-date">
+                    <span></span>
+                    <span>Joined : <%= userDetails.joined.toString().split(" ").slice(1,4).join(" ") %></span>
+                </div>
+                <span class="badge" style="margin: 15px;">Edit Profile</span>
+            </div>
+
+            <div>
+                <div class="trip-history">
+                    <h3>Recent Trip History</h3>
+                    <p class="subtitle">Your latest travel adventures</p>
+                    <% for(let usertrip of userDetails.trips) { %> 
+                        <div class="trip-item">
+                        <div class="trip-icon">📍</div>
+                        <div class="trip-details">
+                            <div class="trip-location"><%= usertrip.destination %> (<%=usertrip.status%>)</div>
+                            <div class="trip-date"><%= usertrip.startDate %> - <%= usertrip.endDate %></div>
+                            <div class="trip-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <div class="trip-price">₹<%= city.budget.min %> - <%= city.budget.max %></div>
+                    </div>
+                    <% } %>
+                    
+                    
+
+                    <!-- <div class="trip-item">
+                        <div class="trip-icon">📍</div>
+                        <div class="trip-details">
+                            <div class="trip-location">-----</div>
+                            <div class="trip-date">--/--/---- - --/--/----</div>
+                            <div class="trip-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <div class="trip-price">₹----</div>
+                    </div> -->
+                </div>
+
+                <div class="personal-info">
+                    <h3>Personal Information</h3>
+                    <p class="subtitle">Your account details</p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">👤</div>
+                        <div class="info-content">
+                            <div class="info-label">Full Name</div>
+                            <div class="info-value">----</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-content">
+                            <div class="info-label">Email Address</div>
+                            <div class="info-value"><%= userDetails.email %></div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📅</div>
+                        <div class="info-content">
+                            <div class="info-label">Member Since</div>
+                            <div class="info-value"><%= userDetails.joined.toString().split(" ").slice(3,4).join(" ") %></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let form=document.querySelector("form");
+        let badge=document.querySelector(".badge");
+        let nav=document.querySelector(".navbar");
+        let body=document.querySelector("body");
+        let cut=document.querySelector(".fa-xmark");
+        badge.addEventListener("click",()=>{
+            form.style.top="100px";
+            nav.style.pointerEvents="none";
+            body.style.overflow="hidden";
+        })
+        cut.addEventListener("click",()=>{
+            form.style.top="-600px";
+             window.location.reload();
+        })
+    </script>
+</body>
+</html>

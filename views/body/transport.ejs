@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust</title>
+    <link rel="stylesheet" href="/css/transport.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+
+</style>
+<body>
+  <div class="navbar">
+    <div class="logo">
+      <div class="logoimg">
+        <img src="./logo_black.png" alt="">
+      </div>
+    </div>
+
+    <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">About</a>
+            <a href="#">Destinations</a>
+        </div> 
+    <div class="nav-icons">
+      <% if(!currUser){%>
+        <a href="/auth"><button class="icon-btn1">👤</button></a>
+      <%} else{%>
+        <a href="/user"><button class="icon-btn1">👤</button></a>
+      <%}%>
+    </div>
+  </div>
+
+  <%- include("flash.ejs") %>
+  <div class="main">
+    <div class="detailbox">
+      <div class="details">
+        <p style="font-size: 1.5rem; text-align: center; margin: 1rem;"><%= newTrip.source %> <i class="fa-solid fa-arrow-right-arrow-left"></i> <%= newTrip.destination %></p>
+        <p style="text-align: center; margin: 1rem;"><%= newTrip.startDate %> - <%= newTrip.endDate %></p>
+        <p style="text-align: center; margin: 1rem;">Guest : <%= newTrip.guest %></p>
+        <p style="text-align: center;">Mode : Train (🚆)</p>
+      </div>
+      <hr>
+    </div>
+    <form action="/dashboard/<%= newTrip._id %>" method="post" >
+    <div class="container">
+      
+        <div class="arrival">
+           <% if(arrivalTrains.length!=0){%>
+            <% for(let train of arrivalTrains) { %>
+            <div class="box">
+              <input type="checkbox" class="check" id="train-<%= train.trainNumber %>" name="arrivalTrain" value="<%= train._id %>">
+              <label for="train-<%= train.trainNumber %>">
+                <p><b><%= train.trainNumber %> : </b><%= train.trainName %>  |  <b>Duration</b> : <%= train.duration %></p>
+                <p><%= train.fromCity %> ( <%= train.departureTime %> ) → <%= train.toCity %> ( <%= train.arrivalTime %> )  </p>
+                <p><b>Running : </b><%= train.daysRunning %>  |  <b>Distance : </b><%= train.distanceKm %></p>  
+              </label>
+            </div>
+           <% } %>
+          <%}else{%>
+            <h4>There is not any trains for this Route</h4>
+          <%}%>
+          
+        </div>
+
+        <div class="departure arrival">
+          <% for(let train of departureTrains) { %>
+            <div class="box">
+              <input type="checkbox" class="check" id="train-<%= train.trainNumber %>" name="departureTrain" value="<%= train._id %>">
+                <label for="train-<%= train.trainNumber %>">
+                  <p><b><%= train.trainNumber %> : </b><%= train.trainName %>  |  <b>Duration</b> : <%= train.duration %></p>
+                <p><%= train.fromCity %> ( <%= train.departureTime %> ) → <%= train.toCity %> ( <%= train.arrivalTime %> )  </p>
+                <p><b>Running : </b><%= train.daysRunning %>  |  <b>Distance : </b><%= train.distanceKm %></p> 
+            </div>
+          <%}%>
+        </div>
+      
+    </div>
+    <% if(arrivalTrains.length!=0){%>
+      <button class="btn" type="submit">Start Trip</button>
+      <%}%>
+    
+    </form>
+    <div class="detailbox">
+      <div class="details">
+        <p style="font-size: 1.5rem; text-align: center; margin: 1rem;"><%= newTrip.source %> <i class="fa-solid fa-arrow-right-arrow-left"></i> <%= newTrip.destination %></p>
+        <p style="text-align: center; margin: 1rem;"><%= newTrip.startDate %> - <%= newTrip.endDate %></p>
+        <p style="text-align: center; margin: 1rem;">Guest : <%= newTrip.guest %></p>
+        <p style="text-align: center;">Mode : Flight (✈️)</p>
+      </div>
+      <hr>
+    </div>
+  </div>
+ 
+</body>
+</html>
+

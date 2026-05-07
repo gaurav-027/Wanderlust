@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderLust</title>
+  <link rel="stylesheet" href="/css/travel.css">
+</head>
+<body>
+    <div class="section">
+      <div class="navbar">
+        <div class="logo">
+          <div class="logoimg">
+            <img src="./logo_black.png" alt="">
+          </div>
+        </div>
+
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">About</a>
+            <a href="#">Destinations</a>
+        </div>  
+        <div class="nav-icons">
+          <% if(!currUser){%>
+              <a href="/auth"><button class="icon-btn1">👤</button></a>
+            <%} else{%>
+            <a href="/user"><button class="icon-btn1">👤</button></a>
+        <%}%>
+        </div>
+      </div>
+
+      <%- include("flash.ejs") %>
+
+    <div class="hero">
+        <h1>Discover Your Next <br>Adventure</h1>
+        <p>Book unique accommodations and unforgettable experiences.</p>
+
+        <form <% if(!currUser){%>
+               action="/auth" 
+            <%} else{%>
+             action="/transport" 
+        <%}%> method="post">
+          <div class="input-group autocomplete-container">
+            <input type="text" name="trip[source]" placeholder="From" autocomplete="off" required/>
+            <div class="autocomplete-suggestions"></div>
+          </div>
+          <div class="input-group autocomplete-container">
+            <input type="text" name="trip[destination]" placeholder="To" autocomplete="off" required />
+            <div class="autocomplete-suggestions"></div>
+          </div>
+
+          <div class="input-group">
+            <span>📅</span>
+            <input type="date" name="trip[startDate]" required />
+          </div>
+
+          <div class="input-group">
+            <span>📅</span>
+            <input type="date" name="trip[endDate]" required />
+          </div>
+
+          <div class="input-group">
+            <span>👥</span>
+            <input type="number" name="trip[guest]" min="1" value="1" placeholder="Guests" required />
+          </div>
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+</body>
+</html>
+

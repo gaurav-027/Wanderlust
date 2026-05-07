@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.js"></script> 
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+          <div class="logoimg">
+            <img src="/logo_black.png" alt="">
+          </div>
+        </div>
+
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">About</a>
+            <a href="#">Destinations</a>
+        </div> 
+        <div class="nav-icons">
+          <% if(!currUser){%>
+              <a href="/auth"><button class="icon-btn1">👤</button></a>
+            <%} else{%>
+            <a href="/user"><button class="icon-btn1">👤</button></a>
+        <%}%>
+        </div>
+      </div>
+
+      <%- include("flash.ejs") %>
+      <div class="trip-header">
+        <div class="trip-badge">Upcoming Trip</div>
+        <div class="trip-destination"><%= trip.destination %></div>
+        <div class="trip-details">
+            <span>📅 <%= trip.startDate %> - <%= trip.endDate %></span>
+            <span>📍 From <%= trip.source %></span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="left-column">
+            <div class="card">
+                <div class="card-title">💰 Budget Estimator</div>
+                <div class="budget-amount">₹<%= trip.cityDetails.budget.min * trip.guest %> - ₹<%= trip.cityDetails.budget.max * trip.guest %></div>
+                <div class="budget-label">Estimated Total Budget</div>
+                <div class="budget-breakdown">
+                    <div class="budget-item">
+                        <span class="budget-item-name">Transportation</span>
+                        <span class="budget-item-amount"><%= trip.cityDetails.budget.trasnport * trip.guest %></span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">Accommodation</span>
+                        <span class="budget-item-amount"><%= trip.cityDetails.budget.accomodation * trip.guest %></span>
+                    </div>
+                    <div class="budget-item">
+                        <span class="budget-item-name">Food & Activities</span>
+                        <span class="budget-item-amount"><%= trip.cityDetails.budget.foodAndActivities * trip.guest %></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card countdown-card">
+                <div class="card-title" style="position: absolute; top: 20px; left: 30px; width: calc(100% - 60px);">⏱️ Trip Countdown</div>
+                <div class="count">
+                    <div class="countdown-number" id="days">00
+                    </div> 
+                </div>
+                <div class="countdown-label">Days Remaining</div>
+                <div class="countdown-tag">Trip starting soon!</div>
+            </div>
+
+    <div class="card" id="weather-card">
+        <div class="card-title">☀️ Weather Forecast</div>
+        <div class="weather-temp" id="temp"><%= weather.temp %>°C</div>
+        <div class="weather-condition" id="condition"><%= weather.condition %></div>
+        <div class="weather-details">
+            <div class="weather-stat">
+                <div class="weather-stat-label">High</div>
+                <div class="weather-stat-value" id="high"><%= weather.high %>°C</div>
+            </div>
+            <div class="weather-stat">
+                <div class="weather-stat-label">Low</div>
+                <div class="weather-stat-value" id="low"><%= weather.low %>°C</div>
+            </div>
+            <div class="weather-stat">
+                <div class="weather-stat-label">Rain</div>
+                <div class="weather-stat-value" id="rain"><%= weather.clouds %>%</div>
+            </div>
+        </div>
+    </div>
+    <div id="map"></div>
+        </div>
+
+        <div class="right-column">
+            <div class="card">
+                <div class="card-title">✅ Packing Checklist</div>
+                <div style="color: rgba(255, 255, 255, 0.7); font-size: 14px; margin-bottom: 15px;">Keep track of what you need to pack</div>
+                
+                <div style="margin-bottom: 15px;">
+                    <div style="font-size: 12px; color: rgba(255, 255, 255, 0.7); margin-bottom: 8px;">Progress</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                    <div class="progress-text">2 / 5 items</div>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" id="item1" checked>
+                    <label for="item1">Passport/ID</label>
+                    <span class="remove">×</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="item2">
+                    <label for="item2">Clothes</label>
+                    <span class="remove">×</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="item3">
+                    <label for="item3">Toiletries</label>
+                    <span class="remove">×</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="item4" checked>
+                    <label for="item4">Medications</label>
+                    <span class="remove">×</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="item5">
+                    <label for="item5">Chargers</label>
+                    <span class="remove">×</span>
+                </div>
+                
+                <input type="text" class="add-item-input" placeholder="Add new item...">
+                <button class="add-btn">+ Add Item</button>
+            </div>
+
+            <!-- Destination Gallery -->
+            <div class="card">
+                <div class="card-title">🖼️ Destination Gallery</div>
+                <div class="gallery-subtitle">Beautiful views of <%= trip.destination %></div>
+                <div class="gallery-grid">
+                    <% for(let photo of photos) { %>
+                        <div class="gallery-item">
+                            <img src="<%= photo.urls.small %>" alt="">
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Nearby Places -->
+            <div class="card">
+                <div class="card-title">📍 Nearby Places to Visit</div>
+                <div class="gallery-subtitle">Popular attractions near your destination</div>
+                <% for(let place of trip.cityDetails.placesToVisit.places) { %>
+                    <div class="place-item">
+                        <div class="place-info">
+                            <h3><%= place.placeName %></h3>
+                            <p><%= place.type %> : <%= place.description %></p>
+                        </div>
+                        <div class="place-distance">
+                            <p>Best Time - <%= place.bestTime %></p>
+                            <p>Required Time - <%= place.requiredTime %></p>
+                        </div>
+                        <!-- <div class="place-distance"><%= place.requiredTime %></div> -->
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                updateProgress();
+            });
+        });
+
+        function updateProgress() {
+            const total = document.querySelectorAll('.checklist-item').length;
+            const checked = document.querySelectorAll('.checklist-item input[type="checkbox"]:checked').length;
+            const percentage = (checked / total) * 100;
+            document.querySelector('.progress-fill').style.width = percentage + '%';
+            document.querySelector('.progress-text').textContent = checked + ' / ' + total + ' items';
+        }
+
+        document.querySelector('.add-btn').addEventListener('click', () => {
+            const input = document.querySelector('.add-item-input');
+            if (input.value.trim()) {
+                const newItem = document.createElement('div');
+                newItem.className = 'checklist-item';
+                newItem.innerHTML = `
+                    <input type="checkbox">
+                    <label>${input.value}</label>
+                    <span class="remove">×</span>
+                `;
+                input.parentNode.insertBefore(newItem, input);
+                input.value = '';
+                updateProgress();
+
+                newItem.querySelector('input[type="checkbox"]').addEventListener('change', updateProgress);
+                newItem.querySelector('.remove').addEventListener('click', () => {
+                    newItem.remove();
+                    updateProgress();
+                });
+            }
+        });
+
+        document.querySelectorAll('.checklist-item .remove').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.target.parentNode.remove();
+                updateProgress();
+            });
+        });
+
+        let startDate= "<%= trip.startDate%>";
+        const tripDate = new Date(startDate).getTime();
+
+        const timer = setInterval(() => {
+        const now = new Date().getTime();
+        const diff = tripDate - now;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        document.getElementById("days").innerText = days;
+        }, 1000);
+
+       let token="<%= process.env.mapToken %>";
+    let lang="<%= trip.geometry.coordinates[0] %>";
+    let lat="<%= trip.geometry.coordinates[1] %>";
+    console.log(token);
+    mapboxgl.accessToken = token;
+    const map = new mapboxgl.Map({
+        container: 'map', 
+        style: 'mapbox://styles/mapbox/standard',
+        center: [lang, lat], // starting position [lng, lat].
+        zoom:10
+    });
+
+    const marker1 = new mapboxgl.Marker({color:"red"})
+        .setLngLat([lang, lat])
+        .addTo(map);
+        </script>
+</body>
+</html>

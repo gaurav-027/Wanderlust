@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    .msg{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+     box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+     width: auto;
+     height: 40px;
+     padding: 10px;
+     border-radius: 10px;
+    }
+
+    .error{
+        color: red;
+    }
+</style>
+<body>
+    <% if(success && success.length){%>
+    <div class="alert" >
+        <div class="msg success">
+            <h3><%= success %></h3>
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+    </div>
+<%}%>
+
+<% if(error && error.length){%>
+    <div class="alert">
+        <div class="msg error">
+            <h3><%= error %></h3>
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+    </div>
+<%}%>
+<script>
+    let mark=document.querySelector(".fa-solid");
+    let msg=document.querySelector(".msg");
+    mark.addEventListener("click",()=>{
+        msg.style.visibility="hidden";
+        window.location.reload();
+    })
+</script>
+</body>
+</html>
